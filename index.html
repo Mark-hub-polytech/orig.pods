@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AirPods Sale | Оригинальные наушники со скидкой</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Poppins", sans-serif; }
+    body { background: #f5f5f5; color: #222; overflow-x: hidden; }
+    header { background: linear-gradient(135deg, #000, #333); color: #fff; text-align: center; padding: 60px 20px; }
+    header h1 { font-size: 2.3em; letter-spacing: 1px; }
+    header p { margin-top: 10px; font-size: 1.1em; opacity: 0.9; }
+    .products { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; padding: 60px 10px; }
+    .card { background: #fff; border-radius: 14px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); overflow: hidden; width: 280px; cursor: pointer; opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .card.visible { opacity: 1; transform: translateY(0); }
+    .card img { width: 100%; height: auto; object-fit: contain; }
+    .card-content { padding: 20px; text-align: center; }
+    .card-content h3 { font-size: 1.2em; margin-bottom: 10px; }
+    .price { margin: 10px 0; font-size: 1.1em; }
+    .old-price { text-decoration: line-through; color: #888; margin-right: 8px; }
+    .new-price { color: #e60023; font-weight: bold; animation: pulse 1.2s infinite alternate; }
+    @keyframes pulse { from { opacity: 1; transform: scale(1); } to { opacity: 0.6; transform: scale(1.05); } }
+    .contact { background: #000; color: #fff; text-align: center; padding: 70px 20px; }
+    .contact h2 { font-size: 1.9em; margin-bottom: 15px; }
+    .contact p { margin-bottom: 25px; font-size: 1.1em; opacity: 0.9; }
+    .contact-btn { background: #fff; color: #000; padding: 13px 28px; border-radius: 10px; font-weight: bold; text-decoration: none; transition: 0.3s; }
+    .contact-btn:hover { background: #e60023; color: #fff; }
+    footer { background: #111; color: #aaa; text-align: center; padding: 20px; font-size: 0.9em; }
+    @media (max-width: 768px) { header h1 { font-size: 1.9em; } .card { width: 90%; } .products { gap: 15px; padding: 40px 10px; } }
+    /* Модальное окно */
+    .modal { display: none; position: fixed; z-index: 999; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background: rgba(0,0,0,0.6); }
+    .modal-content { background: #fff; margin: 50px auto; padding: 20px; border-radius: 14px; max-width: 400px; position: relative; }
+    .close { position: absolute; top: 10px; right: 15px; font-size: 22px; cursor: pointer; font-weight: bold; }
+    .modal-content img { width: 100%; height: auto; margin-bottom: 15px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🔥 Распродажа оригинальных AirPods!</h1>
+    <p>Настоящее качество Apple по сниженной цене. Успей купить!</p>
+  </header>
+
+  <section class="products">
+    <div class="card" data-title="AirPods Pro" data-old="20 000 тг" data-new="4 500 тг" data-img="https://avatars.mds.yandex.net/i?id=67bb8efaf8042f5319d9df19cf60c42a_l-11004153-images-thumbs&n=13" data-desc="Оригинал Apple, всё работает — не работает только шнур 🔌. Списаны как брак из-за шнура.">
+      <img src="https://avatars.mds.yandex.net/i?id=67bb8efaf8042f5319d9df19cf60c42a_l-11004153-images-thumbs&n=13" alt="AirPods Pro">
+      <div class="card-content">
+        <h3>AirPods Pro</h3>
+        <div class="price">
+          <span class="old-price">20 000 тг</span>
+          <span class="new-price">4 500 тг</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-title="AirPods 3" data-old="18 000 тг" data-new="4 500 тг" data-img="https://static.baza.farpost.ru/v/1744596092768_bulletin" data-desc="Оригинал, всё работает, списаны как брак из-за шнура.">
+      <img src="https://static.baza.farpost.ru/v/1744596092768_bulletin" alt="AirPods 3">
+      <div class="card-content">
+        <h3>AirPods 3</h3>
+        <div class="price">
+          <span class="old-price">18 000 тг</span>
+          <span class="new-price">4 500 тг</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-title="AirPods Pro 2" data-old="25 000 тг" data-new="4 500 тг" data-img="https://avatars.mds.yandex.net/i?id=a63144a27b0664d41e32dc6c45751aa7aa90dd09-12421110-images-thumbs&n=13" data-desc="оригинал, только без оригинального шнура. Списаны как брак из-за шнура.">
+      <img src="https://avatars.mds.yandex.net/i?id=a63144a27b0664d41e32dc6c45751aa7aa90dd09-12421110-images-thumbs&n=13" alt="AirPods Pro 2">
+      <div class="card-content">
+        <h3>AirPods Pro 2</h3>
+        <div class="price">
+          <span class="old-price">25 000 тг</span>
+          <span class="new-price">4 500 тг</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Модальное окно -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <img src="" alt="product" id="modal-img">
+      <h3 id="modal-title"></h3>
+      <p><span class="old-price" id="modal-old"></span> <span class="new-price" id="modal-new"></span></p>
+      <p id="modal-desc"></p>
+      <a href="https://wa.me/77054179557" target="_blank" class="contact-btn">Написать в WhatsApp</a>
+    </div>
+  </div>
+
+  <section class="contact" id="contact">
+    <h2>Связаться с нами</h2>
+    <p>Пиши в WhatsApp — ответим быстро!</p>
+    <a href="https://wa.me/77054179557" target="_blank" class="contact-btn">Написать в WhatsApp</a>
+  </section>
+
+  <footer>
+    © 2025 AirPods Store | Сделано с ❤️ в Казахстане
+  </footer>
+
+  <script>
+    // IntersectionObserver для анимации карточек
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.card').forEach(card => observer.observe(card));
+
+    // Модальное окно при клике на карточку
+    const modal = document.getElementById('modal');
+    const modalImg = document.getElementById('modal-img');
+    const modalTitle = document.getElementById('modal-title');
+    const modalOld = document.getElementById('modal-old');
+    const modalNew = document.getElementById('modal-new');
+    const modalDesc = document.getElementById('modal-desc');
+    const closeModal = document.querySelector('.close');
+
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('click', () => {
+        modal.style.display = 'block';
+        modalImg.src = card.dataset.img;
+        modalTitle.textContent = card.dataset.title;
+        modalOld.textContent = card.dataset.old;
+        modalNew.textContent = card.dataset.new;
+        modalDesc.textContent = card.dataset.desc;
+      });
+    });
+
+    closeModal.addEventListener('click', () => { modal.style.display = 'none'; });
+    window.addEventListener('click', e => { if (e.target == modal) modal.style.display = 'none'; });
+  </script>
+</body>
+</html>
